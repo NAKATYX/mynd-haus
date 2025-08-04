@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Myndhaus Design System - zkRollup-native dark theme 
+All colors MUST be HSL. Focus on purple/teal/dark aesthetic with privacy-first design.
+*/
+
+@layer base {
+  :root {
+    /* Core Dark Theme */
+    --background: 221 39% 11%;
+    --foreground: 210 40% 98%;
+
+    /* Card & Surface */
+    --card: 221 39% 11%;
+    --card-foreground: 210 40% 98%;
+    --card-elevated: 220 38% 15%;
+
+    /* Popover */
+    --popover: 220 38% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Purple/Violet theme */
+    --primary: 263 85% 65%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 263 85% 75%;
+    --primary-dark: 263 85% 55%;
+
+    /* Secondary - Teal accent */
+    --secondary: 180 85% 65%;
+    --secondary-foreground: 221 39% 11%;
+    --secondary-glow: 180 85% 75%;
+
+    /* Muted colors */
+    --muted: 220 38% 18%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    /* Accent - Warmer purple */
+    --accent: 280 85% 65%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Border & Input */
+    --border: 220 38% 22%;
+    --input: 220 38% 18%;
+    --ring: 263 85% 65%;
+
+    /* ZK/Privacy specific colors */
+    --zk-primary: 180 85% 65%;
+    --zk-secondary: 263 85% 65%;
+    --privacy-indicator: 120 85% 65%;
+
+    /* Guild colors */
+    --guild-visual: 320 85% 65%;
+    --guild-audio: 280 85% 65%;
+    --guild-writing: 45 85% 65%;
+    --guild-zk: 180 85% 65%;
+    --guild-mixed: 200 85% 65%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-zk: linear-gradient(135deg, hsl(var(--zk-primary)), hsl(var(--zk-secondary)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(var(--card-elevated)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card-elevated)));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --shadow-zk: 0 0 30px hsl(var(--zk-primary) / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Enhanced dark theme */
+    --sidebar-background: 220 38% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 263 85% 65%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 220 38% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 38% 22%;
+    --sidebar-ring: 263 85% 65%;
+  }
+
+  /* Force dark mode for Myndhaus */
+  .dark, :root {
+    --background: 221 39% 11%;
+    --foreground: 210 40% 98%;
+    --card: 221 39% 11%;
+    --card-foreground: 210 40% 98%;
+    --card-elevated: 220 38% 15%;
+    --popover: 220 38% 15%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 263 85% 65%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 180 85% 65%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 38% 18%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 280 85% 65%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 38% 22%;
+    --input: 220 38% 18%;
+    --ring: 263 85% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer components {
+  /* Hero section styling */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Card variants */
+  .card-elevated {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .card-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* ZK/Privacy indicators */
+  .zk-indicator {
+    background: var(--gradient-zk);
+    box-shadow: var(--shadow-zk);
+  }
+
+  /* Guild-specific styling */
+  .guild-visual { border-left: 4px solid hsl(var(--guild-visual)); }
+  .guild-audio { border-left: 4px solid hsl(var(--guild-audio)); }
+  .guild-writing { border-left: 4px solid hsl(var(--guild-writing)); }
+  .guild-zk { border-left: 4px solid hsl(var(--guild-zk)); }
+  .guild-mixed { border-left: 4px solid hsl(var(--guild-mixed)); }
+
+  /* Smooth animations */
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+
+  .bounce-transition {
+    transition: var(--transition-bounce);
+  }
+
+  /* Hover effects */
+  .hover-scale {
+    @apply transition-transform duration-200;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Text gradients */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-zk {
+    background: var(--gradient-zk);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
